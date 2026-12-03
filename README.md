@@ -48,6 +48,8 @@ The P101 pump logic ships commented out. Uncommenting it in `plc1.py` and seedin
 
 **Implemented (Attack 1):** commenting out the `self.set(P101, 1)` / `self.send(P101, …)` branch in `plc1.py` keeps the pump OFF every cycle. Before the change, `logs/data.csv` showed a transient where P101 briefly turned on (a leak in the attack); after it, every cycle holds P101 at 0 and `FIT201` stays zero.
 
+The exact changes are included as unified diffs in [`code/`](code/): `enable_p101.diff` activates the P101 control logic (Enabling P101 above), and `attack_force_p101_off.diff` forces the pump permanently off (Attack 1).
+
 ## General Questions — Detecting Malicious PLC Logic
 
 Three ways a third party (able to talk to the PLC and watch its inputs/outputs) can detect tampered control logic:
@@ -62,7 +64,10 @@ Three ways a third party (able to talk to the PLC and watch its inputs/outputs) 
 .
 ├── README.md
 ├── MiniCPS-lab-handout.pdf   # lab assignment / task description
-└── MiniCPS-report.pdf        # full report with commands, screenshots and results
+├── MiniCPS-report.pdf        # full report with commands, screenshots and results
+└── code/
+    ├── enable_p101.diff            # activate P101 control logic in plc1.py
+    └── attack_force_p101_off.diff  # Attack 1: force P101 permanently off
 ```
 
 ## Tooling

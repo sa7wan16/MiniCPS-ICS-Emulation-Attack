@@ -1,0 +1,50 @@
+diff --git a/examples/swat-s1/physical_process.py b/examples/swat-s1/physical_process.py
+index 3d7dca4..395cc67 100644
+--- a/examples/swat-s1/physical_process.py
++++ b/examples/swat-s1/physical_process.py
+@@ -39,7 +39,7 @@ class RawWaterTank(Tank):
+         self.set(MV101, 1)
+         self.set(P101, 0)
+         self.level1 = self.set(LIT101, 0.800)
+-        self.level2 = self.set(LIT301,0.850)
++        self.level2 = self.set(LIT301,0.500)
+         # SPHINX_SWAT_TUTORIAL STATE INIT)
+ 
+         # test underflow
+diff --git a/examples/swat-s1/plc1.py b/examples/swat-s1/plc1.py
+index e58c09b..1667916 100644
+--- a/examples/swat-s1/plc1.py
++++ b/examples/swat-s1/plc1.py
+@@ -88,19 +88,19 @@ class SwatPLC1(PLC):
+             print("DEBUG PLC1 - receive lit301: %f" % lit301)
+             self.send(LIT301_1, lit301, PLC1_ADDR)
+ 
+-            #if fit201 > FIT_201_THRESH or lit301 >= LIT_301_M['H']:
+-            #    # CLOSE p101
+-            #    self.set(P101, 0)
+-            #    self.send(P101, 0, PLC1_ADDR)
+-            #    print("INFO PLC1 - fit201 over FIT_201_THRESH " \
+-            #          "or lit301 over or equal to LIT_301_M['H'] -> close p101.")
+-
+-            #elif lit301 <= LIT_301_M['L'] and lit101 > LIT_101_M['LL']:
+-            #    # OPEN p101
+-            #    self.set(P101, 1)
+-            #    self.send(P101, 1, PLC1_ADDR)
+-            #    print("INFO PLC1 - lit301 under LIT_301_M['L'] " \
+-            #          "and lit101 over LIT_101_M['LL'] -> open p101.")
++            if fit201 > FIT_201_THRESH or lit301 >= LIT_301_M['H']:
++                # CLOSE p101
++                 self.set(P101, 0)
++                 self.send(P101, 0, PLC1_ADDR)
++                 print("INFO PLC1 - fit201 over FIT_201_THRESH " \
++                       "or lit301 over or equal to LIT_301_M['H'] -> close p101.")
++
++            elif lit301 <= LIT_301_M['L'] and lit101 > LIT_101_M['LL']:
++                # OPEN p101
++                self.set(P101, 1)
++                self.send(P101, 1, PLC1_ADDR)
++                print("INFO PLC1 - lit301 under LIT_301_M['L'] " \
++                      "and lit101 over LIT_101_M['LL'] -> open p101.")
+ 
+             time.sleep(PLC_PERIOD_SEC)
+             count += 1
